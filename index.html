@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề tài 20 (SS0020) – Ứng dụng AI Hỗ trợ Xây dựng Tài liệu Hướng dẫn Công việc</title>
+  <meta name="description" content="Hệ sinh thái tài liệu hướng dẫn công việc chuẩn SOP-HC-01 ứng dụng AI có kiểm chứng pháp lý (Nghị định 30/2020/NĐ-CP, Thông tư 02/2019/TT-BNV, Thông tư 10/2022/TT-BNV, ISO 9001:2015) – Học phần SS0020, Trường Đại học Bạc Liêu." />
+  <meta property="og:title" content="Đề tài 20 (SS0020) – Ứng dụng AI Hỗ trợ Xây dựng Tài liệu Hướng dẫn Công việc" />
+  <meta property="og:description" content="Rút ngắn 63,0% thời gian biên soạn, đạt 8,85/10 điểm thử nghiệm và 86,7% đúng hạn SLA với quy trình 05 bước AI có kiểm chứng pháp quy." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-sky-200 selection:text-slate-900">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <a href="#tong-quan" class="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink overflow-hidden">
+          <img src="./assets/logo_blu.png" alt="Logo Trường Đại học Bạc Liêu" class="h-8 sm:h-10 w-auto object-contain shrink-0" />
+          <div class="min-w-0">
+            <div class="font-display text-[13px] sm:text-sm font-extrabold text-slate-900 tracking-tight leading-tight whitespace-nowrap">ĐỀ TÀI 20 · SS0020</div>
+            <div class="sm:hidden text-[11px] font-medium text-blue-700 leading-tight truncate">ĐH Bạc Liêu · AI &amp; SOP</div>
+            <div class="hidden sm:block text-[11px] text-slate-500 truncate max-w-[260px] lg:max-w-none">Ứng dụng AI xây dựng tài liệu hướng dẫn công việc</div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-medium shrink-0" aria-label="Điều hướng chính">
+          <a href="#quy-trinh" data-nav="quy-trinh" class="nav-link px-3 py-2 rounded-lg text-slate-700 hover:text-blue-700 hover:bg-blue-50/70">Quy trình AI</a>
+          <a href="#loi-ich" data-nav="loi-ich" class="nav-link px-3 py-2 rounded-lg text-slate-700 hover:text-blue-700 hover:bg-blue-50/70">Lợi ích &amp; Số liệu</a>
+          <a href="#doi-tuong" data-nav="doi-tuong" class="nav-link px-3 py-2 rounded-lg text-slate-700 hover:text-blue-700 hover:bg-blue-50/70">Đối tượng</a>
+          <a href="#dong-gop" data-nav="dong-gop" class="nav-link px-3 py-2 rounded-lg text-slate-700 hover:text-blue-700 hover:bg-blue-50/70">Đóng góp &amp; Prompt</a>
+          <a href="#san-pham" data-nav="san-pham" class="nav-link px-3 py-2 rounded-lg text-slate-700 hover:text-blue-700 hover:bg-blue-50/70">05 Sản phẩm</a>
+          <a href="#minh-chung" class="ml-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gradient-to-r from-blue-700 to-sky-600 text-white hover:from-blue-800 hover:to-sky-700 transition shadow-sm font-semibold">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            Minh chứng &amp; Tải về
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" class="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+          <i data-lucide="menu" class="w-5 h-5" id="mobileMenuIconOpen"></i>
+          <i data-lucide="x" class="w-5 h-5 hidden" id="mobileMenuIconClose"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Animated Mobile Drawer -->
+    <div id="mobileMenu" class="mobile-drawer lg:hidden bg-white border-t border-slate-200/80">
+      <div class="mobile-drawer-inner px-4 py-3 space-y-1">
+        <a href="#quy-trinh" class="mobile-nav-link flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+          <i data-lucide="workflow" class="w-4 h-4 text-sky-600"></i> 1. Quy trình 05 bước AI
+        </a>
+        <a href="#loi-ich" class="mobile-nav-link flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-600"></i> 2. Lợi ích &amp; Số liệu thực chứng
+        </a>
+        <a href="#doi-tuong" class="mobile-nav-link flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+          <i data-lucide="users" class="w-4 h-4 text-emerald-600"></i> 3. Đối tượng hướng đến
+        </a>
+        <a href="#dong-gop" class="mobile-nav-link flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+          <i data-lucide="sparkles" class="w-4 h-4 text-violet-600"></i> 4. Đóng góp, Prompt &amp; Kiểm chứng
+        </a>
+        <a href="#san-pham" class="mobile-nav-link flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+          <i data-lucide="layers" class="w-4 h-4 text-indigo-600"></i> 5. Trải nghiệm 05 sản phẩm
+        </a>
+        <a href="#minh-chung" class="mobile-nav-link flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-blue-700 to-sky-600 text-white mt-2">
+          <i data-lucide="download" class="w-4 h-4"></i> Minh chứng 300 DPI &amp; Tải hồ sơ gốc
+        </a>
+      </div>
+    </div>
+
+    <div id="scrollProgressBar"></div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="tong-quan" class="hero-aurora text-white">
+    <div class="blueprint-grid"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6 min-w-0 reveal is-visible">
+          <div class="hero-badge-shimmer inline-flex items-center gap-2 max-w-full px-3 sm:px-3.5 py-1.5 rounded-full bg-sky-400/15 border border-sky-300/30 text-sky-200 text-[11px] sm:text-xs font-semibold leading-snug">
+            <span class="live-dot shrink-0"></span>
+            <span class="min-w-0">Học phần SS0020 · Khoa KT &amp; CN – ĐH Bạc Liêu</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-[2.95rem] font-extrabold tracking-tight leading-[1.15]">
+            Ứng dụng AI hỗ trợ xây dựng
+            <span class="block mt-1 bg-gradient-to-r from-sky-300 via-cyan-200 to-emerald-300 bg-clip-text text-transparent">
+              Tài liệu Hướng dẫn Công việc
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-[17px] text-slate-200/95 leading-relaxed max-w-2xl">
+            Chuẩn hóa trọn bộ quy trình tiếp nhận, xử lý văn bản và lưu trữ hồ sơ điện tử (<strong class="text-white">SOP-HC-01 v1.0</strong>) căn cứ <strong class="text-white">Nghị định 30/2020/NĐ-CP</strong>, <strong class="text-white">Thông tư 02/2019/TT-BNV</strong>, <strong class="text-white">Thông tư 10/2022/TT-BNV</strong> và <strong class="text-white">ISO 9001:2015</strong> — kết hợp AI tạo sinh có kiểm chứng pháp lý nghiêm ngặt.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#san-pham" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-sm transition shadow-lg shadow-sky-900/30 hover:-translate-y-0.5">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              Trải nghiệm 05 sản phẩm ứng dụng
+            </a>
+            <a href="#minh-chung" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition backdrop-blur hover:-translate-y-0.5">
+              <i data-lucide="folder-down" class="w-4 h-4"></i>
+              Tải hồ sơ &amp; biểu mẫu gốc
+            </a>
+          </div>
+
+          <div class="pt-4 border-t border-white/15 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-300">
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="user" class="w-3.5 h-3.5 text-sky-300"></i> <strong class="text-white">SVTH:</strong> Bùi Lê Trung Tiến</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="id-card" class="w-3.5 h-3.5 text-sky-300"></i> <strong class="text-white">MSSV:</strong> 267480201031 · Lớp 20DCNPM/CNTT</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-emerald-300"></i> <strong class="text-white">GVHD:</strong> Huỳnh Huy Tuấn</span>
+          </div>
+        </div>
+
+        <!-- Right 4 Glass KPI Cards + Speed Banner -->
+        <div class="lg:col-span-5 space-y-4 min-w-0 reveal is-visible" style="--delay: 120ms">
+          <div class="grid grid-cols-2 gap-3.5 sm:gap-4">
+            <div class="glass-kpi rounded-2xl p-4 sm:p-5" style="--accent-glow:#38BDF8">
+              <div class="flex items-center justify-between text-sky-300 mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider">Rút ngắn thời gian</span>
+                <i data-lucide="zap" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              </div>
+              <div class="font-display text-2xl sm:text-4xl font-extrabold text-white tabular-nums">
+                <span data-countup="63.0" data-decimals="1" data-suffix="%">63,0%</span>
+              </div>
+              <p class="text-xs text-slate-200/90 mt-1.5 leading-snug">Từ 1.080 phút (18,0h) còn 400 phút (6,7h) — tiết kiệm 11,3 giờ.</p>
+            </div>
+
+            <div class="glass-kpi rounded-2xl p-4 sm:p-5" style="--accent-glow:#34D399">
+              <div class="flex items-center justify-between text-emerald-300 mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider">Thử nghiệm (n=15)</span>
+                <i data-lucide="award" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              </div>
+              <div class="font-display text-2xl sm:text-4xl font-extrabold text-white tabular-nums">
+                <span data-countup="8.85" data-decimals="2">8,85</span><span class="text-base sm:text-lg font-semibold text-slate-300">/10</span>
+              </div>
+              <p class="text-xs text-slate-200/90 mt-1.5 leading-snug">40,0% Xuất sắc · 60,0% Tốt (100% đạt từ Tốt trở lên).</p>
+            </div>
+
+            <div class="glass-kpi rounded-2xl p-4 sm:p-5" style="--accent-glow:#FBBF24">
+              <div class="flex items-center justify-between text-amber-300 mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider">Thực trạng (n=20)</span>
+                <i data-lucide="alert-triangle" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              </div>
+              <div class="font-display text-2xl sm:text-4xl font-extrabold text-white tabular-nums">
+                <span data-countup="4.25" data-decimals="2">4,25</span><span class="text-base sm:text-lg font-semibold text-slate-300">/5</span>
+              </div>
+              <p class="text-xs text-slate-200/90 mt-1.5 leading-snug">65% Rất cấp thiết · 35% Cấp thiết cần chuẩn hóa SOP/FAQ.</p>
+            </div>
+
+            <div class="glass-kpi rounded-2xl p-4 sm:p-5" style="--accent-glow:#22D3EE">
+              <div class="flex items-center justify-between text-cyan-300 mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider">Đúng hạn SLA</span>
+                <i data-lucide="check-circle-2" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              </div>
+              <div class="font-display text-2xl sm:text-4xl font-extrabold text-white tabular-nums">
+                <span data-countup="86.7" data-decimals="1" data-suffix="%">86,7%</span>
+              </div>
+              <p class="text-xs text-slate-200/90 mt-1.5 leading-snug">13/15 VB mẫu đúng hạn · <strong>100%</strong> Hỏa tốc ≤ 01 giờ.</p>
+            </div>
+          </div>
+
+          <div class="glass-kpi rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3" style="--accent-glow:#38BDF8">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-sky-400/20 border border-sky-300/30 flex items-center justify-center text-sky-300 shrink-0">
+                <i data-lucide="rocket" class="w-4 h-4"></i>
+              </div>
+              <div class="text-xs min-w-0">
+                <div class="font-bold text-white">Tốc độ biên soạn nhanh gấp 2,7×</div>
+                <div class="text-slate-300 truncate">18,0 giờ thủ công → 6,7 giờ (AI + Kiểm chứng)</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 text-[11px] font-bold whitespace-nowrap">−680 phút</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom SVG Divider -->
+    <div class="relative z-10 h-8 sm:h-12 -mb-px overflow-hidden leading-none">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" class="w-full h-full fill-slate-50">
+        <path d="M0,24 C360,60 1080,0 1440,34 L1440,60 L0,60 Z"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-20 sm:space-y-24">
+
+    <!-- ============================================================ -->
+    <!-- SECTION 0 (NEW): QUY TRÌNH 05 BƯỚC CÔNG NGHỆ SỐ & AI         -->
+    <!-- ============================================================ -->
+    <section id="quy-trinh" class="scroll-mt-24 space-y-8">
+      <div class="reveal max-w-3xl">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-100 border border-sky-200/70 px-3 py-1 rounded-full">
+          <i data-lucide="workflow" class="w-3.5 h-3.5"></i> Tổng quan phương pháp · Chương 3
+        </span>
+        <h2 class="mt-3 font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Hệ sinh thái công cụ số &amp; Quy trình 05 bước AI có kiểm chứng
+        </h2>
+        <p class="mt-2 text-slate-600 leading-relaxed">
+          Đề tài không sao chép trực tiếp đầu ra AI mà vận hành theo dây chuyền 05 bước khép kín, tích hợp <strong>04 nhóm công cụ số</strong> và vòng lặp đối chiếu văn bản quy phạm pháp luật gốc.
+        </p>
+      </div>
+
+      <!-- 4 Digital Tool Groups Strip -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal" style="--delay:60ms">
+        <div class="benefit-card bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm" style="--card-accent:#1D4ED8">
+          <div class="flex items-center gap-3 mb-2.5">
+            <span class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 border border-blue-100 flex items-center justify-center shrink-0">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-blue-700">Nhóm 01</div>
+              <h3 class="font-bold text-slate-900 text-sm">Tin học văn phòng</h3>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">MS Word (SOP/FAQ chuẩn Styles), Excel 6 sheet động + Sổ SLA, PowerPoint 15 slide Morph.</p>
+        </div>
+
+        <div class="benefit-card bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm" style="--card-accent:#0284C7">
+          <div class="flex items-center gap-3 mb-2.5">
+            <span class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 border border-sky-100 flex items-center justify-center shrink-0">
+              <i data-lucide="cloud" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-sky-700">Nhóm 02</div>
+              <h3 class="font-bold text-slate-900 text-sm">Khai thác &amp; Đám mây</h3>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">Google Search toán tử nâng cao lọc 05 nguồn pháp quy; Google Drive 06 thư mục phân quyền Viewer.</p>
+        </div>
+
+        <div class="benefit-card bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm" style="--card-accent:#059669">
+          <div class="flex items-center gap-3 mb-2.5">
+            <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100 flex items-center justify-center shrink-0">
+              <i data-lucide="bot" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Nhóm 03</div>
+              <h3 class="font-bold text-slate-900 text-sm">AI tạo sinh (LLM)</h3>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">Phối hợp ChatGPT &amp; Google Gemini qua 03 vòng Prompt 5 thành tố, đối chiếu chéo ngừa ảo giác.</p>
+        </div>
+
+        <div class="benefit-card bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm" style="--card-accent:#EA580C">
+          <div class="flex items-center gap-3 mb-2.5">
+            <span class="w-9 h-9 rounded-xl bg-orange-50 text-orange-700 border border-orange-100 flex items-center justify-center shrink-0">
+              <i data-lucide="line-chart" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-orange-700">Nhóm 04</div>
+              <h3 class="font-bold text-slate-900 text-sm">Trực quan hóa 300 DPI</h3>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">Python (Matplotlib) xuất 06 lưu đồ và biểu đồ minh chứng sắc nét 300 dpi cho báo cáo &amp; slide.</p>
+        </div>
+      </div>
+
+      <!-- Interactive 5-Step Pipeline with Verification Feedback Loop -->
+      <div class="reveal bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-5" style="--delay:100ms">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Bấm chọn từng bước để xem công cụ, đầu vào, đầu ra &amp; kiểm soát an toàn:</div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Vòng lặp lõi: Bước 3 → Bước 2
+          </span>
+        </div>
+
+        <div id="pipelineNodes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+
+        <!-- Animated Feedback Loop Indicator -->
+        <div class="hidden lg:grid grid-cols-5 gap-3 items-center -mt-1">
+          <div></div>
+          <div class="col-span-2 flex items-center gap-2 px-3 py-2 rounded-xl bg-rose-50/80 border border-rose-200/80 text-[11px] font-semibold text-rose-700">
+            <i data-lucide="corner-up-left" class="w-4 h-4 shrink-0"></i>
+            <span class="whitespace-nowrap">↺ Tinh chỉnh Prompt nếu sai lệch</span>
+            <div class="loop-arrow-bar flex-1 min-w-[24px]"></div>
+            <i data-lucide="shield-alert" class="w-4 h-4 shrink-0"></i>
+          </div>
+          <div class="col-span-2 text-[11px] text-slate-500 text-right">
+            Chỉ đóng gói sản phẩm Office &amp; chia sẻ Google Drive sau khi 100% nội dung đã kiểm chứng.
+          </div>
+        </div>
+
+        <!-- Dynamic Pipeline Detail Card -->
+        <div id="pipelineDetail" class="rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-6"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 1: LỢI ÍCH CỐT LÕI & SỐ LIỆU THỰC CHỨNG              -->
+    <!-- ============================================================ -->
+    <section id="loi-ich" class="scroll-mt-24 space-y-8">
+      <div class="reveal max-w-3xl">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-100 border border-blue-200/70 px-3 py-1 rounded-full">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> Phần 1 · Giá trị thực tiễn &amp; Định lượng
+        </span>
+        <h2 class="mt-3 font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Lợi ích cốt lõi của đề tài</h2>
+        <p class="mt-2 text-slate-600 leading-relaxed">
+          Giải quyết trực diện 04 điểm nghẽn lớn nhất tại các phòng ban hành chính – văn phòng bằng số liệu khảo sát định lượng (<strong class="text-slate-900">n = 20</strong>) và kết quả thử nghiệm thực tế (<strong class="text-slate-900">n = 15</strong>).
+        </p>
+      </div>
+
+      <!-- 4 Benefit Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal" style="--delay:60ms">
+        <div class="benefit-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between" style="--card-accent:#2563EB">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center"><i data-lucide="clock" class="w-5 h-5"></i></div>
+              <span class="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-100 px-2.5 py-0.5 rounded-full">2,7× nhanh hơn</span>
+            </div>
+            <h3 class="font-display font-bold text-slate-900 text-base">Tăng tốc biên soạn đột phá</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Rút ngắn tổng thời gian biên soạn 08 công đoạn từ <strong>1.080 phút</strong> xuống <strong>400 phút</strong> (tiết kiệm <strong>680 phút = 11,3 giờ</strong>, giảm <strong>63,0%</strong>).
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-semibold text-blue-700">Mạnh nhất: 12 FAQ (−73,1%) &amp; Dàn ý (−72,2%)</div>
+        </div>
+
+        <div class="benefit-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between" style="--card-accent:#059669">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2.5 py-0.5 rounded-full">04 chuẩn gốc</span>
+            </div>
+            <h3 class="font-display font-bold text-slate-900 text-base">Chuẩn hóa &amp; chính xác pháp lý</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Bám sát <strong>NĐ 30/2020/NĐ-CP</strong>, <strong>TT 02/2019/TT-BNV</strong>, <strong>TT 10/2022/TT-BNV</strong> và <strong>ISO 9001:2015</strong>; sửa triệt để 02 sai lệch ảo giác AI.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-semibold text-emerald-700">Độ chính xác nghiệp vụ đạt 8,90 / 10</div>
+        </div>
+
+        <div class="benefit-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between" style="--card-accent:#D97706">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center"><i data-lucide="book-open-check" class="w-5 h-5"></i></div>
+              <span class="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-100 px-2.5 py-0.5 rounded-full">8,85 / 10 đ</span>
+            </div>
+            <h3 class="font-display font-bold text-slate-900 text-base">Xóa bỏ phụ thuộc truyền miệng</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Thay thế hướng dẫn rời rạc bằng hệ sinh thái đồng bộ: SOP-HC-01, Ma trận RACI, Checklist 8 tiêu chí, 12 FAQ và Slide đào tạo 15 trang.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-semibold text-amber-700">100% người thử nghiệm đạt Tốt trở lên</div>
+        </div>
+
+        <div class="benefit-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between" style="--card-accent:#0284C7">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center"><i data-lucide="database" class="w-5 h-5"></i></div>
+              <span class="text-xs font-bold text-sky-700 bg-sky-50 border border-sky-100 px-2.5 py-0.5 rounded-full">Sẵn sàng E-Office</span>
+            </div>
+            <h3 class="font-display font-bold text-slate-900 text-base">Tiền đề chuyển đổi số</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Chuẩn đặt tên tệp không dấu, phân luồng <strong>SLA (1h / 2h / 4h)</strong>, số hóa PDF ≥ 200 dpi và phân quyền kho Google Drive 6 nhánh an toàn.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-semibold text-sky-700">86,7% đúng hạn · 100% Hỏa tốc &lt; 1h</div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1: Time Comparison + Survey Pain Points -->
+      <div class="grid lg:grid-cols-12 gap-6 reveal" style="--delay:90ms">
+        <div class="lg:col-span-7 min-w-0 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+            <div class="min-w-0">
+              <h3 class="font-display font-bold text-slate-900 text-base">So sánh thời gian biên soạn 08 công đoạn (Phút)</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Nguồn: Sheet 2_SoSanh_TruocSau_AI · 1.080 phút (18,0h) → 400 phút (6,7h)</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200 shrink-0">Giảm 63,0%</span>
+          </div>
+          <div class="chart-box h-72 sm:h-80">
+            <canvas id="timeComparisonChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 min-w-0 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col justify-between gap-4">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+              <div class="min-w-0">
+                <h3 class="font-display font-bold text-slate-900 text-base">04 điểm nghẽn khảo sát (n = 20)</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Thang đo Likert 1–5 · Sheet 1_KhaoSat_ThucTrang</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold border border-amber-200 shrink-0">TB: 4,25 / 5</span>
+            </div>
+            <div class="chart-box h-60">
+              <canvas id="surveyChart"></canvas>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-3 text-xs">
+            <div class="bg-rose-50 border border-rose-100 rounded-xl p-3">
+              <div class="font-extrabold text-rose-700 text-sm">65,0% (13/20)</div>
+              <div class="text-slate-600 mt-0.5"><strong>Rất cấp thiết</strong> (≥ 4,25đ)</div>
+            </div>
+            <div class="bg-amber-50 border border-amber-100 rounded-xl p-3">
+              <div class="font-extrabold text-amber-700 text-sm">35,0% (7/20)</div>
+              <div class="text-slate-600 mt-0.5"><strong>Cấp thiết</strong> (3,5–&lt;4,25đ)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 (NEW): User Trial Quality Evaluation n=15 -->
+      <div class="reveal bg-gradient-to-br from-slate-900 via-[#0D2140] to-slate-900 text-white rounded-3xl p-5 sm:p-8 shadow-lg border border-slate-800" style="--delay:120ms">
+        <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div class="lg:col-span-5 min-w-0 space-y-4">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-300/30 text-emerald-300 text-xs font-bold">
+              <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Dữ liệu mới · Sheet 3_DanhGia_SanPham
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold leading-tight">
+              Kết quả đánh giá thử nghiệm bởi người dùng thực tế (<span class="text-sky-300">n = 15</span>)
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Thử nghiệm độc lập trên <strong>05 nhân sự mới</strong>, <strong>05 sinh viên thực tập</strong> và <strong>05 chuyên viên hành chính</strong> theo thang điểm 10. Đường nét đứt thể hiện điểm trung bình toàn bộ sản phẩm.
+            </p>
+            <div class="grid grid-cols-3 gap-2.5 pt-1 text-center">
+              <div class="rounded-2xl bg-white/10 border border-white/15 p-3">
+                <div class="font-display text-xl sm:text-2xl font-extrabold text-emerald-300">8,85</div>
+                <div class="text-[11px] text-slate-300 mt-0.5">TB chung / 10</div>
+              </div>
+              <div class="rounded-2xl bg-white/10 border border-white/15 p-3">
+                <div class="font-display text-xl sm:text-2xl font-extrabold text-sky-300">40%</div>
+                <div class="text-[11px] text-slate-300 mt-0.5">Xuất sắc (6/15)</div>
+              </div>
+              <div class="rounded-2xl bg-white/10 border border-white/15 p-3">
+                <div class="font-display text-xl sm:text-2xl font-extrabold text-amber-300">60%</div>
+                <div class="text-[11px] text-slate-300 mt-0.5">Tốt (9/15)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 min-w-0 space-y-4">
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5">
+              <div class="chart-box h-56 sm:h-64">
+                <canvas id="evalChart"></canvas>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3 text-xs text-slate-200">
+              <div class="rounded-xl bg-white/5 border border-white/10 p-3 flex gap-2.5">
+                <i data-lucide="message-square-quote" class="w-4 h-4 text-sky-300 shrink-0 mt-0.5"></i>
+                <span>“Lưu đồ 5 bước và bảng RACI rõ đầu việc; đã bổ sung khung nổi bật nhánh <strong>Hỏa tốc ≤ 01h</strong> theo góp ý.”</span>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 p-3 flex gap-2.5">
+                <i data-lucide="message-square-quote" class="w-4 h-4 text-emerald-300 shrink-0 mt-0.5"></i>
+                <span>“Giải đáp trúng tình huống văn bản mật, hỏa tốc; <strong>Checklist 8 tiêu chí</strong> rất tiện in đặt tại bàn làm việc.”</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 2: ĐỐI TƯỢNG HƯỚNG ĐẾN                               -->
+    <!-- ============================================================ -->
+    <section id="doi-tuong" class="scroll-mt-24 space-y-6">
+      <div class="reveal max-w-3xl">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-100 border border-sky-200/70 px-3 py-1 rounded-full">
+          <i data-lucide="users" class="w-3.5 h-3.5"></i> Phần 2 · Nhóm thụ hưởng
+        </span>
+        <h2 class="mt-3 font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Đối tượng hướng đến &amp; Chuyển biến Trước – Sau</h2>
+        <p class="mt-2 text-slate-600 leading-relaxed">
+          Chọn từng nhóm đối tượng để đối chiếu khó khăn thực tế ghi nhận từ khảo sát và lợi ích trực tiếp; bấm vào thẻ sản phẩm để nhảy nhanh tới công cụ tương ứng.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 reveal" style="--delay:60ms" id="audienceTabs">
+        <button type="button" data-audience="newstaff" class="audience-tab text-left p-4 rounded-2xl border transition cursor-pointer">
+          <div class="flex items-center justify-between mb-2">
+            <span class="aud-icon w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center"><i data-lucide="user-plus" class="w-5 h-5"></i></span>
+            <span class="aud-badge text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700">8/20 mẫu KS</span>
+          </div>
+          <div class="font-display font-bold text-sm">Nhân sự mới (&lt; 6 tháng)</div>
+          <div class="text-xs opacity-75 mt-0.5">Mã khảo sát NS-01 → NS-08</div>
+        </button>
+
+        <button type="button" data-audience="intern" class="audience-tab text-left p-4 rounded-2xl border transition cursor-pointer">
+          <div class="flex items-center justify-between mb-2">
+            <span class="aud-icon w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center"><i data-lucide="graduation-cap" class="w-5 h-5"></i></span>
+            <span class="aud-badge text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700">7/20 mẫu KS</span>
+          </div>
+          <div class="font-display font-bold text-sm">Sinh viên thực tập</div>
+          <div class="text-xs opacity-75 mt-0.5">Mã khảo sát SV-01 → SV-07</div>
+        </button>
+
+        <button type="button" data-audience="specialist" class="audience-tab text-left p-4 rounded-2xl border transition cursor-pointer">
+          <div class="flex items-center justify-between mb-2">
+            <span class="aud-icon w-9 h-9 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center"><i data-lucide="briefcase" class="w-5 h-5"></i></span>
+            <span class="aud-badge text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-violet-50 text-violet-700">5/20 mẫu KS</span>
+          </div>
+          <div class="font-display font-bold text-sm">Chuyên viên hành chính</div>
+          <div class="text-xs opacity-75 mt-0.5">Mã khảo sát CV-01 → CV-05</div>
+        </button>
+
+        <button type="button" data-audience="org" class="audience-tab text-left p-4 rounded-2xl border transition cursor-pointer">
+          <div class="flex items-center justify-between mb-2">
+            <span class="aud-icon w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center"><i data-lucide="building-2" class="w-5 h-5"></i></span>
+            <span class="aud-badge text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700">Đơn vị áp dụng</span>
+          </div>
+          <div class="font-display font-bold text-sm">Cơ quan, Trường ĐH &amp; DN</div>
+          <div class="text-xs opacity-75 mt-0.5">Khu vực ĐBSCL &amp; văn phòng</div>
+        </button>
+      </div>
+
+      <div id="audienceDetail" class="reveal bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm" style="--delay:100ms"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 3: ĐÓNG GÓP TÁC GIẢ, PROMPT LAB & KIỂM CHỨNG 12 MỤC  -->
+    <!-- ============================================================ -->
+    <section id="dong-gop" class="scroll-mt-24 space-y-8">
+      <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 border border-emerald-200/70 px-3 py-1 rounded-full">
+            <i data-lucide="user-check" class="w-3.5 h-3.5"></i> Phần 3 · Vai trò tác giả &amp; Làm chủ AI
+          </span>
+          <h2 class="mt-3 font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Khả năng đóng góp của tôi vào đề tài</h2>
+          <p class="mt-2 text-slate-600 leading-relaxed">
+            AI chỉ đóng vai trò trợ lý phác thảo; toàn bộ kiến trúc quy trình, kỹ thuật Prompt đa vòng, kiểm chứng pháp quy Việt Nam, xử lý dữ liệu định lượng và chuẩn hóa an toàn số đều do tác giả trực tiếp thiết kế.
+          </p>
+        </div>
+
+        <div class="bg-slate-900 text-white rounded-2xl px-5 py-4 flex items-center gap-4 shrink-0 shadow-md border border-slate-800">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500/30 to-emerald-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 font-display font-extrabold text-lg">
+            TT
+          </div>
+          <div class="text-sm">
+            <div class="font-display font-bold text-white">Bùi Lê Trung Tiến</div>
+            <div class="text-xs text-slate-300">MSSV: 267480201031 · Lớp 20DCNPM/CNTT</div>
+            <div class="text-xs text-sky-300 font-medium">Khoa Kỹ thuật và Công nghệ – ĐH Bạc Liêu</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Competency Cards -->
+      <div class="grid md:grid-cols-3 gap-5 reveal" style="--delay:60ms">
+        <div class="benefit-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm" style="--card-accent:#2563EB">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0"><i data-lucide="file-spreadsheet" class="w-5 h-5"></i></div>
+            <div>
+              <div class="text-[11px] font-bold text-blue-700 uppercase tracking-wider">Năng lực 1</div>
+              <h3 class="font-display font-bold text-slate-900">Tin học văn phòng nâng cao</h3>
+            </div>
+          </div>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i><span>Làm chủ <strong>MS Word</strong> chuẩn học thuật: Styles, mục lục tự động, 24 bảng biểu và bộ SOP/FAQ độc lập.</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i><span>Xây dựng tệp <strong>Excel 06 sheet</strong> động với 06 nhóm hàm (<code class="text-[11px] bg-slate-100 px-1 rounded">SUM, AVERAGE, IF, COUNTIF, SUMIF, MAX/MIN</code>), Dashboard &amp; 05 biểu đồ.</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i><span>Thiết kế <strong>PowerPoint 15 slide</strong> (5–7 phút) tối ưu ≤ 15 từ/ý, hiệu ứng Morph và 06 biểu đồ trực quan.</span></li>
+          </ul>
+        </div>
+
+        <div class="benefit-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm" style="--card-accent:#059669">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i data-lucide="lock" class="w-5 h-5"></i></div>
+            <div>
+              <div class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">Năng lực 2</div>
+              <h3 class="font-display font-bold text-slate-900">Kỹ năng số &amp; An toàn thông tin</h3>
+            </div>
+          </div>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span>Khai thác Google Search toán tử nâng cao (<code class="text-[11px] bg-slate-100 px-1 rounded">site:vanban.chinhphu.vn</code>, <code class="text-[11px] bg-slate-100 px-1 rounded">filetype:pdf</code>) lọc 05 nguồn chính thống.</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span>Tổ chức kho <strong>06 thư mục Local + Google Drive</strong> theo quy tắc đặt tên không dấu và phân quyền <strong>Viewer</strong>.</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span>Ẩn danh 100% dữ liệu khảo sát (NS/SV/CV), tuyệt đối không nạp văn bản mật hay CCCD/SĐT vào AI công cộng.</span></li>
+          </ul>
+        </div>
+
+        <div class="benefit-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm" style="--card-accent:#7C3AED">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center shrink-0"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+            <div>
+              <div class="text-[11px] font-bold text-violet-700 uppercase tracking-wider">Năng lực 3 · Tư duy CNTT</div>
+              <h3 class="font-display font-bold text-slate-900">Prompt đa vòng &amp; Kiểm chứng AI</h3>
+            </div>
+          </div>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-violet-600 shrink-0 mt-0.5"></i><span>Phối hợp <strong>ChatGPT + Google Gemini</strong> qua <strong>03 vòng Prompt</strong> theo công thức 5 thành tố chuẩn.</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-violet-600 shrink-0 mt-0.5"></i><span>Kiểm chứng <strong>12 hạng mục AI</strong>, phát hiện và sửa triệt để <strong>02 lỗi sai lệch pháp quy (16,7%)</strong>, hiệu chỉnh 04 mục thiếu bối cảnh.</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-violet-600 shrink-0 mt-0.5"></i><span>Vận dụng <strong>Python (Matplotlib)</strong> vẽ 06 hình minh chứng 300 dpi và tư duy đặc tả nghiệp vụ cho <strong>E-Office</strong>.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- NEW: Interactive Prompt Engineering Lab (3 Rounds) -->
+      <div class="reveal bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-5" style="--delay:90ms">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="min-w-0">
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-violet-700 bg-violet-50 border border-violet-200 px-2.5 py-0.5 rounded-full">
+              <i data-lucide="terminal" class="w-3.5 h-3.5"></i> Minh chứng mới · Hồ sơ Ứng dụng AI
+            </div>
+            <h3 class="mt-2 font-display text-lg sm:text-xl font-extrabold text-slate-900">
+              Phòng thí nghiệm Prompt đa vòng (03 vòng cải tiến Trước → Sau)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Công thức 5 thành tố:
+              <span class="font-semibold text-slate-800">Vai trò</span> +
+              <span class="font-semibold text-slate-800">Bối cảnh</span> +
+              <span class="font-semibold text-slate-800">Nhiệm vụ</span> +
+              <span class="font-semibold text-slate-800">Ràng buộc</span> +
+              <span class="font-semibold text-slate-800">Định dạng</span>
+            </p>
+          </div>
+          <div id="promptRoundTabs" class="flex flex-wrap gap-2 shrink-0"></div>
+        </div>
+        <div id="promptRoundDetail"></div>
+      </div>
+
+      <!-- Interactive 12-Item AI Verification Log -->
+      <div class="reveal bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-5" style="--delay:120ms">
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 min-w-0 space-y-2">
+            <h3 class="font-display font-bold text-slate-900 text-lg flex items-center gap-2">
+              <i data-lucide="file-search" class="w-5 h-5 text-blue-700 shrink-0"></i>
+              Minh chứng kiểm chứng: Nhật ký đối chiếu 12 hạng mục AI
+            </h3>
+            <p class="text-sm text-slate-600">
+              Trích xuất từ trang tính <strong>4_KiemChung_AI</strong>. Lọc theo trạng thái để xem phần AI đề xuất chính xác và phần tác giả phát hiện sai lệch, đối chiếu pháp quy gốc để sửa chuẩn.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2" id="verifyFilterBar">
+              <button type="button" data-vfilter="all" class="vfilter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Tất cả (12)</button>
+              <button type="button" data-vfilter="Sai lệch - Cần sửa" class="vfilter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Sai lệch đã sửa (2 · 16,7%)</button>
+              <button type="button" data-vfilter="Cần hiệu chỉnh" class="vfilter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Cần hiệu chỉnh (4 · 33,3%)</button>
+              <button type="button" data-vfilter="Chính xác hoàn toàn" class="vfilter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Chính xác hoàn toàn (6 · 50,0%)</button>
+            </div>
+          </div>
+          <div class="lg:col-span-4 min-w-0">
+            <div class="chart-box h-52 sm:h-48">
+              <canvas id="verifyChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+          <table class="min-w-[680px] w-full text-left text-sm">
+            <thead class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+              <tr>
+                <th class="px-4 py-3 font-semibold w-10">#</th>
+                <th class="px-4 py-3 font-semibold">Hạng mục AI đề xuất</th>
+                <th class="px-4 py-3 font-semibold">AI / Nguồn đối chiếu</th>
+                <th class="px-4 py-3 font-semibold">Kết quả</th>
+                <th class="px-4 py-3 font-semibold">Hiệu chỉnh của tác giả</th>
+              </tr>
+            </thead>
+            <tbody id="verifyTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 4: 05 HỢP PHẦN SẢN PHẨM ỨNG DỤNG (WORKBENCH)         -->
+    <!-- ============================================================ -->
+    <section id="san-pham" class="scroll-mt-24 space-y-6">
+      <div class="reveal max-w-3xl">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100 border border-indigo-200/70 px-3 py-1 rounded-full">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i> Phần 4 · 05 Hợp phần sản phẩm đồng bộ
+        </span>
+        <h2 class="mt-3 font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Sản phẩm ứng dụng làm được gì, lợi ích ra sao?</h2>
+        <p class="mt-2 text-slate-600 leading-relaxed">
+          Chuyển qua lại giữa <strong>05 hợp phần sản phẩm</strong> trên thanh công cụ bên dưới để trải nghiệm trực tiếp Lưu đồ SOP-HC-01, Bản vẽ thể thức A4 NĐ 30, Bộ tạo tên tệp TT 02, 12 FAQ, 6 Sheet Excel &amp; Sổ SLA, Trình xem 15 Slide và Kho Drive.
+        </p>
+      </div>
+
+      <!-- Fixed 5-Column Segmented Tab Bar (no orphaned 5th tab on desktop!) -->
+      <div id="productTabs" class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 p-1.5 rounded-2xl bg-slate-200/60 border border-slate-200/80" style="--delay:50ms">
+        <button type="button" data-ptab="sp1" class="ptab-btn px-3 py-2.5 rounded-xl border text-xs sm:text-[13px] font-semibold transition flex items-center justify-center gap-2 cursor-pointer text-center">
+          <i data-lucide="git-branch" class="w-4 h-4 shrink-0"></i> <span>1. SOP-HC-01 &amp; RACI</span>
+        </button>
+        <button type="button" data-ptab="sp2" class="ptab-btn px-3 py-2.5 rounded-xl border text-xs sm:text-[13px] font-semibold transition flex items-center justify-center gap-2 cursor-pointer text-center">
+          <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0"></i> <span>2. NĐ 30 &amp; Checklist</span>
+        </button>
+        <button type="button" data-ptab="sp3" class="ptab-btn px-3 py-2.5 rounded-xl border text-xs sm:text-[13px] font-semibold transition flex items-center justify-center gap-2 cursor-pointer text-center">
+          <i data-lucide="help-circle" class="w-4 h-4 shrink-0"></i> <span>3. Bộ 12 FAQ nhanh</span>
+        </button>
+        <button type="button" data-ptab="sp4" class="ptab-btn px-3 py-2.5 rounded-xl border text-xs sm:text-[13px] font-semibold transition flex items-center justify-center gap-2 cursor-pointer text-center">
+          <i data-lucide="table-2" class="w-4 h-4 shrink-0"></i> <span>4. Excel 6 Sheet &amp; SLA</span>
+        </button>
+        <button type="button" data-ptab="sp5" class="ptab-btn px-3 py-2.5 rounded-xl border text-xs sm:text-[13px] font-semibold transition flex items-center justify-center gap-2 cursor-pointer text-center">
+          <i data-lucide="presentation" class="w-4 h-4 shrink-0"></i> <span>5. 15 Slide &amp; Drive</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: SOP-HC-01 & VISUAL FLOWCHART + FULL RACI MATRIX -->
+      <div id="panel-sp1" class="product-panel bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="grid md:grid-cols-2 gap-4 bg-blue-50/70 border border-blue-100 rounded-2xl p-4 text-sm">
+          <div>
+            <div class="font-bold text-blue-900 mb-1">Sản phẩm làm được gì?</div>
+            <p class="text-slate-700">Chuẩn hóa trọn vòng đời xử lý văn bản điện tử thành <strong>05 bước khép kín (SOP-HC-01 v1.0)</strong>, có điểm quyết định phân luồng <strong>Hỏa tốc / Khẩn / Thường</strong> và <strong>Ma trận RACI</strong> rõ 4 vai trò.</p>
+          </div>
+          <div>
+            <div class="font-bold text-emerald-900 mb-1">Lợi ích thực tế ra sao?</div>
+            <p class="text-slate-700">Loại bỏ đùn đẩy trách nhiệm, bỏ sót văn bản gấp; nhân sự mới nắm ngay thao tác và mốc cam kết SLA ngay tuần đầu. Đạt <strong>8,77/10 điểm</strong> tính rõ ràng khi thử nghiệm.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Visual Flowchart -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Lưu đồ tương tác SOP-HC-01 — bấm vào từng bước để xem chi tiết &amp; RACI:</div>
+            <button type="button" id="toggleRaciMatrixBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 text-white hover:bg-blue-700 text-xs font-semibold transition cursor-pointer">
+              <i data-lucide="grid-3x3" class="w-3.5 h-3.5"></i>
+              <span>Xem toàn bộ Ma trận RACI 5×4</span>
+            </button>
+          </div>
+
+          <div class="overflow-x-auto pb-2">
+            <div class="min-w-[820px] rounded-2xl bg-slate-50/90 border border-slate-200 p-5 section-surface-soft">
+              <!-- Top Flow Row -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="px-3.5 py-2 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold shadow-sm text-center shrink-0">
+                  BẮT ĐẦU<div class="font-medium opacity-90 text-[10px]">Nhận VB</div>
+                </div>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+
+                <button type="button" data-step="1" class="sop-flow-node flow-node flex-1 bg-white border-2 border-slate-200 rounded-xl p-3 text-left cursor-pointer">
+                  <span class="flow-badge inline-block text-[10px] font-extrabold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-100">BƯỚC 1</span>
+                  <div class="font-bold text-xs mt-1 leading-snug">Tiếp nhận &amp; Phân loại</div>
+                  <div class="flow-sub text-[10px] text-slate-500 mt-0.5">Ngay khi nhận</div>
+                </button>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+
+                <button type="button" data-step="2" class="sop-flow-node flow-node flex-1 bg-white border-2 border-slate-200 rounded-xl p-3 text-left cursor-pointer">
+                  <span class="flow-badge inline-block text-[10px] font-extrabold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-100">BƯỚC 2</span>
+                  <div class="font-bold text-xs mt-1 leading-snug">Đăng ký &amp; Số hóa PDF</div>
+                  <div class="flow-sub text-[10px] text-slate-500 mt-0.5">≥ 200 dpi · ≤ 2h</div>
+                </button>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+
+                <div class="flow-diamond-wrap shrink-0 mx-2">
+                  <div class="flow-diamond">
+                    <div class="flow-diamond-label">Hỏa tốc /<br/>Thường?</div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col items-center gap-1 shrink-0">
+                  <span class="text-[10px] font-bold text-rose-600">Khẩn →</span>
+                  <button type="button" data-step="3" class="sop-flow-node flow-urgent bg-rose-50 border-2 border-rose-400 rounded-xl px-3.5 py-2.5 text-center cursor-pointer hover:bg-rose-100 transition">
+                    <div class="text-[10px] font-extrabold text-rose-700">XỬ LÝ KHẨN</div>
+                    <div class="text-[11px] font-bold text-rose-900">Hỏa tốc ≤ 01 giờ</div>
+                    <div class="text-[10px] text-rose-600">Khẩn ≤ 02 giờ</div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Branch Arrow Label -->
+              <div class="flex justify-end pr-48 py-2 text-[11px] font-semibold text-slate-600">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-slate-200">
+                  <i data-lucide="arrow-down" class="w-3.5 h-3.5 text-blue-600"></i> Thường (≤ 04 giờ)
+                </span>
+              </div>
+
+              <!-- Bottom Flow Row (Reversed order: Step 3 -> Step 4 -> Step 5 -> End) -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="px-3.5 py-2 rounded-full bg-slate-900 text-white text-[11px] font-extrabold shadow-sm text-center shrink-0">
+                  KẾT THÚC<div class="font-medium opacity-80 text-[10px]">Lưu trữ số</div>
+                </div>
+                <i data-lucide="arrow-left" class="w-4 h-4 text-slate-400 shrink-0"></i>
+
+                <button type="button" data-step="5" class="sop-flow-node flow-node flex-1 bg-white border-2 border-slate-200 rounded-xl p-3 text-left cursor-pointer">
+                  <span class="flow-badge inline-block text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-100">BƯỚC 5</span>
+                  <div class="font-bold text-xs mt-1 leading-snug">Phát hành &amp; Lưu trữ</div>
+                  <div class="flow-sub text-[10px] text-slate-500 mt-0.5">Ký số · TT 10/2022</div>
+                </button>
+                <i data-lucide="arrow-left" class="w-4 h-4 text-slate-400 shrink-0"></i>
+
+                <button type="button" data-step="4" class="sop-flow-node flow-node flex-1 bg-white border-2 border-slate-200 rounded-xl p-3 text-left cursor-pointer">
+                  <span class="flow-badge inline-block text-[10px] font-extrabold px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-100">BƯỚC 4</span>
+                  <div class="font-bold text-xs mt-1 leading-snug">Theo dõi &amp; Rà thể thức</div>
+                  <div class="flow-sub text-[10px] text-slate-500 mt-0.5">Nhắc trước 01 ngày</div>
+                </button>
+                <i data-lucide="arrow-left" class="w-4 h-4 text-slate-400 shrink-0"></i>
+
+                <button type="button" data-step="3" class="sop-flow-node flow-node flex-1 bg-white border-2 border-slate-200 rounded-xl p-3 text-left cursor-pointer">
+                  <span class="flow-badge inline-block text-[10px] font-extrabold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100">BƯỚC 3</span>
+                  <div class="font-bold text-xs mt-1 leading-snug">Trình duyệt &amp; Giao việc</div>
+                  <div class="flow-sub text-[10px] text-slate-500 mt-0.5">1h / 2h / 4h theo loại</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Step Detail -->
+          <div id="sopStepDetail" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6"></div>
+
+          <!-- Collapsible Full RACI 5x4 Matrix -->
+          <div id="raciMatrixWrap" class="hidden overflow-x-auto border border-slate-200 rounded-2xl panel-animate">
+            <table class="min-w-[640px] w-full text-xs sm:text-sm text-left">
+              <thead class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="px-4 py-3 font-semibold">Bước quy trình SOP-HC-01</th>
+                  <th class="px-3 py-3 font-semibold text-center">Nhân sự mới / Văn thư</th>
+                  <th class="px-3 py-3 font-semibold text-center">Chuyên viên hướng dẫn</th>
+                  <th class="px-3 py-3 font-semibold text-center">Đơn vị chuyên môn</th>
+                  <th class="px-3 py-3 font-semibold text-center">Lãnh đạo đơn vị</th>
+                  <th class="px-4 py-3 font-semibold">Thời hạn (SLA)</th>
+                </tr>
+              </thead>
+              <tbody id="raciMatrixBody" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+            <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
+              <span><strong class="text-blue-700">R</strong> = Responsible (Thực hiện)</span>
+              <span><strong class="text-emerald-700">A</strong> = Accountable (Chịu trách nhiệm/Phê duyệt)</span>
+              <span><strong class="text-amber-700">C</strong> = Consulted (Tham vấn)</span>
+              <span><strong class="text-slate-600">I</strong> = Informed (Thông báo)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: HƯỚNG DẪN NĐ 30, INTERACTIVE A4 BLUEPRINT, CHECKLIST 8 & FILENAME GENERATOR -->
+      <div id="panel-sp2" class="product-panel hidden bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="grid md:grid-cols-2 gap-4 bg-emerald-50/70 border border-emerald-100 rounded-2xl p-4 text-sm">
+          <div>
+            <div class="font-bold text-emerald-900 mb-1">Sản phẩm làm được gì?</div>
+            <p class="text-slate-700">Cung cấp <strong>Tài liệu hướng dẫn công việc chi tiết</strong> kèm <strong>Bản vẽ thể thức A4 (NĐ 30)</strong>, <strong>Bảng kiểm 08 tiêu chí</strong> và công cụ <strong>chuẩn hóa tên tệp TT 02/2019/TT-BNV</strong>.</p>
+          </div>
+          <div>
+            <div class="font-bold text-blue-900 mb-1">Lợi ích thực tế ra sao?</div>
+            <p class="text-slate-700">Giúp người mới tự rà soát văn bản trước khi trình ký, loại bỏ lỗi căn lề, chữ ký mồ côi, lỗi đặt tên tệp hay lộ lọt quyền chia sẻ Drive. Đạt <strong>8,90/10 điểm</strong> độ chính xác pháp lý.</p>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- Interactive 8-Item Checklist -->
+          <div class="lg:col-span-6 min-w-0 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-slate-900 text-base">Bảng kiểm 08 tiêu chí trước phát hành</h3>
+              <div class="flex items-center gap-1.5">
+                <span id="checklistScore" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">0 / 8 đạt</span>
+                <button type="button" id="checkAllBtn" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer">Chọn hết</button>
+                <button type="button" id="resetCheckBtn" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300 transition cursor-pointer">Đặt lại</button>
+              </div>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+              <div id="checklistBar" class="bg-gradient-to-r from-sky-500 to-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div id="checklistContainer" class="space-y-2"></div>
+            <div id="checklistStatusMsg" class="text-xs font-medium text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3">
+              Hãy đánh dấu các tiêu chí đã rà soát để kiểm tra mức độ sẵn sàng phát hành văn bản.
+            </div>
+          </div>
+
+          <!-- Interactive A4 Official Document Blueprint (NĐ 30/2020/NĐ-CP) -->
+          <div class="lg:col-span-6 min-w-0 bg-slate-900 text-white rounded-2xl p-5 sm:p-6 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-base flex items-center gap-2 text-sky-300">
+                <i data-lucide="ruler" class="w-4 h-4"></i>
+                Bản vẽ thể thức A4 tương tác (NĐ 30 &amp; TT 02)
+              </h3>
+              <p class="text-xs text-slate-400 mt-0.5">Bấm hoặc di chuột vào từng quy chuẩn để tô sáng vùng tương ứng trên trang giấy A4.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-12 gap-4 items-center">
+              <!-- Spec buttons -->
+              <div class="sm:col-span-6 space-y-2 text-xs" id="a4SpecList">
+                <button type="button" data-zone="margins" class="a4-spec-btn w-full text-left p-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition cursor-pointer">
+                  <div class="text-sky-300 font-bold">1. Khổ giấy &amp; Căn lề (PL I)</div>
+                  <div class="text-slate-200 mt-0.5">Trái <strong>30–35 mm</strong> · Phải 15–20 · Trên/Dưới 20–25 mm</div>
+                </button>
+                <button type="button" data-zone="header" class="a4-spec-btn w-full text-left p-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition cursor-pointer">
+                  <div class="text-sky-300 font-bold">2. Quốc hiệu, Số hiệu &amp; Dấu ĐẾN</div>
+                  <div class="text-slate-200 mt-0.5">Dưới số/ký hiệu · Ghi rõ giờ nhận với Hỏa tốc</div>
+                </button>
+                <button type="button" data-zone="body" class="a4-spec-btn w-full text-left p-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition cursor-pointer">
+                  <div class="text-sky-300 font-bold">3. Phông &amp; Cỡ chữ nội dung</div>
+                  <div class="text-slate-200 mt-0.5"><strong>Times New Roman</strong> Unicode, <strong>13–14 pt</strong></div>
+                </button>
+                <button type="button" data-zone="seal" class="a4-spec-btn w-full text-left p-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition cursor-pointer">
+                  <div class="text-rose-300 font-bold">4. Chữ ký số &amp; Con dấu (Điều 33)</div>
+                  <div class="text-slate-200 mt-0.5">Dấu trùm lên <strong>1/3 chữ ký</strong> về phía bên trái</div>
+                </button>
+                <button type="button" data-zone="footer" class="a4-spec-btn w-full text-left p-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition cursor-pointer">
+                  <div class="text-emerald-300 font-bold">5. Số hóa &amp; Bảo quản (TT 02 &amp; 10)</div>
+                  <div class="text-slate-200 mt-0.5">PDF ≥ 200 dpi · Bảo quản <strong>05 / 10 năm / Vĩnh viễn</strong></div>
+                </button>
+              </div>
+
+              <!-- Visual A4 Paper Preview -->
+              <div class="sm:col-span-6 flex justify-center">
+                <div class="a4-sheet" id="a4SheetPreview" aria-label="Minh họa bố cục trang A4 chuẩn Nghị định 30/2020/NĐ-CP">
+                  <div class="a4-margin-left" data-a4="margins" title="Lề trái 30-35 mm"></div>
+                  <div class="a4-margin-right" data-a4="margins" title="Lề phải 15-20 mm"></div>
+                  <div class="a4-margin-top" data-a4="margins" title="Lề trên 20-25 mm"></div>
+                  <div class="a4-margin-bottom" data-a4="margins" title="Lề dưới 20-25 mm"></div>
+
+                  <!-- Margin callout labels -->
+                  <span class="absolute left-0.5 top-1/2 -translate-y-1/2 -rotate-90 text-[6px] font-sans font-bold text-sky-700 whitespace-nowrap">Lề trái 30–35mm</span>
+                  <span class="absolute right-0.5 top-1/2 -translate-y-1/2 rotate-90 text-[5px] font-sans text-slate-500 whitespace-nowrap">15–20mm</span>
+                  <span class="absolute top-1 left-1/2 -translate-x-1/2 text-[5px] font-sans text-slate-500">Số trang (ẩn trang 1) · Trên 20–25mm</span>
+
+                  <!-- Printable area -->
+                  <div class="absolute top-[9%] bottom-[9%] left-[18.5%] right-[10.5%] flex flex-col justify-between">
+                    <!-- Header Zone -->
+                    <div class="a4-zone p-1" data-a4="header">
+                      <div class="grid grid-cols-12 gap-1 text-[5.5px] leading-tight text-center">
+                        <div class="col-span-5">
+                          <div class="font-bold">ĐH BẠC LIÊU</div>
+                          <div class="border-b border-slate-700 w-8 mx-auto my-0.5"></div>
+                          <div>Số: 15/CV-HC</div>
+                          <div class="mt-0.5 inline-block border border-rose-600 text-rose-600 px-0.5 rounded-[2px] font-bold text-[5px]">ĐẾN: 01/12/26</div>
+                        </div>
+                        <div class="col-span-7">
+                          <div class="font-bold">CỘNG HÒA XHCN VIỆT NAM</div>
+                          <div class="font-bold text-[5px]">Độc lập - Tự do - Hạnh phúc</div>
+                          <div class="border-b border-slate-700 w-10 mx-auto my-0.5"></div>
+                          <div class="italic text-[5px]">Cà Mau, ngày 25 tháng 12 năm 2026</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Body Zone -->
+                    <div class="a4-zone p-1.5 space-y-1" data-a4="body">
+                      <div class="text-center font-bold text-[7px]">CÔNG VĂN HƯỚNG DẪN</div>
+                      <div class="text-center text-[5px] text-slate-600">V/v chuẩn hóa thể thức NĐ 30/2020/NĐ-CP</div>
+                      <div class="space-y-1 pt-1">
+                        <div class="h-1 bg-slate-300 rounded w-full"></div>
+                        <div class="h-1 bg-slate-300 rounded w-11/12"></div>
+                        <div class="h-1 bg-slate-300 rounded w-full"></div>
+                        <div class="h-1 bg-slate-300 rounded w-4/5"></div>
+                        <div class="text-[5px] font-bold text-slate-700 pt-0.5">Times New Roman · 13–14 pt</div>
+                        <div class="h-1 bg-slate-300 rounded w-full"></div>
+                        <div class="h-1 bg-slate-300 rounded w-10/12"></div>
+                        <div class="h-1 bg-slate-300 rounded w-3/4"></div>
+                      </div>
+                    </div>
+
+                    <!-- Signature & Seal Zone -->
+                    <div class="a4-zone p-1 flex items-start justify-between" data-a4="seal">
+                      <div class="text-[4.8px] text-slate-500 leading-tight pt-1">
+                        <div class="font-bold italic text-slate-700">Nơi nhận:</div>
+                        <div>- Như trên;</div>
+                        <div>- Lưu: VT, HC.</div>
+                      </div>
+                      <div class="relative text-center pr-1 pt-1">
+                        <div class="a4-seal">DẤU<br/>1/3 TRÁI</div>
+                        <div class="text-[5.5px] font-bold relative z-10">KT. HIỆU TRƯỞNG</div>
+                        <div class="text-[4.8px] italic text-slate-500 relative z-10">(Đã ký số)</div>
+                        <div class="h-4"></div>
+                        <div class="text-[5.5px] font-bold relative z-10">Họ và tên</div>
+                      </div>
+                    </div>
+
+                    <!-- Footer Archive Zone -->
+                    <div class="a4-zone px-1 py-0.5 border-t border-dashed border-emerald-400/70 flex items-center justify-between text-[4.8px] text-emerald-700 font-sans font-bold" data-a4="footer">
+                      <span>PDF ≥ 200 dpi</span>
+                      <span>Lưu: 05/10 năm/VV</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW: Live Filename Standardizer (TT 02/2019/TT-BNV) -->
+        <div class="rounded-2xl bg-gradient-to-r from-sky-50 via-blue-50 to-indigo-50 border border-blue-200/80 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display font-bold text-slate-900 text-base flex items-center gap-2">
+                <i data-lucide="wand-2" class="w-4 h-4 text-blue-700"></i>
+                Công cụ tạo tên tệp chuẩn hóa (Thông tư 02/2019/TT-BNV)
+              </h3>
+              <p class="text-xs text-slate-600 mt-0.5">Tự động khử dấu tiếng Việt, bỏ ký tự đặc biệt theo mẫu <code class="bg-white px-1.5 py-0.5 rounded border border-blue-200 text-blue-800">YYYYMMDD_[SoDen]_[TrichYeuKhongDau].pdf</code></p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-white border border-blue-200 text-[11px] font-bold text-blue-700">Tương tác trực tiếp</span>
+          </div>
+
+          <div class="grid sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-3">
+              <label for="fnDate" class="block text-xs font-semibold text-slate-700 mb-1">Ngày nhận văn bản</label>
+              <input id="fnDate" type="date" value="2026-12-25" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="fnCode" class="block text-xs font-semibold text-slate-700 mb-1">Số đến / Mã</label>
+              <input id="fnCode" type="text" value="015" placeholder="015" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono" />
+            </div>
+            <div class="sm:col-span-7">
+              <label for="fnTitle" class="block text-xs font-semibold text-slate-700 mb-1">Trích yếu nội dung (nhập tiếng Việt có dấu)</label>
+              <input id="fnTitle" type="text" value="Công văn hướng dẫn rà soát thể thức theo NĐ 30" placeholder="Ví dụ: Kế hoạch tập huấn kỹ năng số..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 bg-slate-900 text-white rounded-xl px-4 py-3">
+            <div class="flex-1 min-w-0">
+              <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold mb-0.5">Tên tệp PDF chuẩn đầu ra</div>
+              <code id="fnOutput" class="block text-xs sm:text-sm text-emerald-300 font-semibold break-all">20261225_015_Cong_van_huong_dan_ra_soat_the_thuc_theo_ND_30.pdf</code>
+            </div>
+            <button type="button" id="copyFnBtn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition shrink-0 cursor-pointer">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Sao chép tên chuẩn</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: BỘ 12 FAQ TRA CỨU NHANH -->
+      <div id="panel-sp3" class="product-panel hidden bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+        <div class="grid md:grid-cols-2 gap-4 bg-amber-50/70 border border-amber-100 rounded-2xl p-4 text-sm">
+          <div>
+            <div class="font-bold text-amber-900 mb-1">Sản phẩm làm được gì?</div>
+            <p class="text-slate-700">Tổng hợp <strong>12 tình huống vướng mắc thực tế nhất</strong> chia làm 03 nhóm (Tiếp nhận &amp; Thể thức; Khẩn – Ký số – Phối hợp; Số hóa – Drive – An toàn AI), kèm cách xử lý và điều khoản pháp lý.</p>
+          </div>
+          <div>
+            <div class="font-bold text-emerald-900 mb-1">Lợi ích thực tế ra sao?</div>
+            <p class="text-slate-700">Giải quyết trực diện điểm nghẽn số 1 từ khảo sát (<strong>4,40/5,00</strong>), giúp nhân sự mới tự tra cứu tức thì thay vì hỏi lặp lại. Đạt <strong>8,90/10 điểm</strong> tính thiết thực.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-3 lg:items-center justify-between">
+          <div class="flex flex-wrap gap-2" id="faqGroupBar">
+            <button type="button" data-fgroup="all" class="fgroup-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Tất cả (12)</button>
+            <button type="button" data-fgroup="A" class="fgroup-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Nhóm A: Tiếp nhận &amp; Thể thức (4)</button>
+            <button type="button" data-fgroup="B" class="fgroup-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Nhóm B: Khẩn, Ký số &amp; Phối hợp (4)</button>
+            <button type="button" data-fgroup="C" class="fgroup-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Nhóm C: Số hóa, Drive &amp; AI (4)</button>
+          </div>
+          <div class="flex flex-wrap sm:flex-nowrap gap-2 items-center">
+            <div class="relative flex-1 sm:w-60">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="faqSearchInput" type="text" placeholder="Tìm từ khóa (mật, hỏa tốc, PDF...)" class="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <button type="button" id="faqExpandAllBtn" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 whitespace-nowrap cursor-pointer">Mở tất cả</button>
+          </div>
+        </div>
+
+        <div id="faqList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- TAB 4: EXCEL 6 SHEET ARCHITECTURE EXPLORER & SLA TRACKER -->
+      <div id="panel-sp4" class="product-panel hidden bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="grid md:grid-cols-2 gap-4 bg-sky-50/70 border border-sky-100 rounded-2xl p-4 text-sm">
+          <div>
+            <div class="font-bold text-sky-900 mb-1">Sản phẩm làm được gì?</div>
+            <p class="text-slate-700">Tệp <code class="text-xs bg-white px-1 rounded border border-sky-200">DT20_ThongKe_DanhGia_HieuQua_AI.xlsx</code> gồm <strong>06 trang tính liên kết công thức động</strong> (Dashboard KPI, Khảo sát, So sánh AI, Đánh giá sản phẩm, Kiểm chứng AI &amp; Sổ điều phối SLA).</p>
+          </div>
+          <div>
+            <div class="font-bold text-emerald-900 mb-1">Lợi ích thực tế ra sao?</div>
+            <p class="text-slate-700">Tự tính chênh lệch giờ xử lý, tô màu cảnh báo sớm văn bản <strong>Quá hạn / Hỏa tốc</strong> bằng hàm <code class="text-xs bg-white px-1 rounded border border-emerald-200">IF, COUNTIF, SUMIF, AVERAGEIF</code>. Đạt <strong>86,7% đúng hạn SLA</strong> &amp; <strong>100% Hỏa tốc ≤ 1h</strong>.</p>
+          </div>
+        </div>
+
+        <!-- NEW: 6-Sheet Architecture Explorer -->
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+              <i data-lucide="sheet" class="w-4 h-4 text-emerald-600"></i>
+              Khám phá kiến trúc 06 trang tính (Sheet) &amp; công thức thực tế
+            </h3>
+            <a href="./files/DT20_ThongKe_DanhGia_HieuQua_AI.xlsx" download class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Tải tệp .xlsx gốc (46 KB)
+            </a>
+          </div>
+          <div id="excelSheetTabs" class="flex flex-wrap gap-2"></div>
+          <div id="excelSheetDetail" class="rounded-xl bg-white border border-slate-200 p-4"></div>
+        </div>
+
+        <!-- Live SLA Tracker Simulator -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-display font-bold text-slate-900 text-base">Mô phỏng trực tiếp: Sổ theo dõi &amp; điều phối 15 văn bản mẫu (Sheet 5)</h3>
+              <p class="text-xs text-slate-500">Lọc theo Độ khẩn hoặc Đánh giá SLA — chỉ số và thanh tiến độ giờ xử lý cập nhật tức thì.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <select id="slaUrgencyFilter" aria-label="Lọc theo độ khẩn" class="text-xs font-semibold border border-slate-300 rounded-xl px-3 py-2 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="all">Độ khẩn: Tất cả (15)</option>
+                <option value="Hỏa tốc">Hỏa tốc (≤ 1 giờ)</option>
+                <option value="Khẩn">Khẩn (≤ 2 giờ)</option>
+                <option value="Thường">Thường (≤ 4 giờ)</option>
+              </select>
+              <select id="slaStatusFilter" aria-label="Lọc theo đánh giá SLA" class="text-xs font-semibold border border-slate-300 rounded-xl px-3 py-2 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="all">SLA: Tất cả</option>
+                <option value="Đúng hạn">Đúng hạn</option>
+                <option value="Quá hạn">Quá hạn (Cảnh báo)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="slaSummaryStrip"></div>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+            <table class="min-w-[740px] w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="px-3 py-2.5 font-semibold">Mã VB</th>
+                  <th class="px-3 py-2.5 font-semibold">Ngày nhận</th>
+                  <th class="px-3 py-2.5 font-semibold">Độ khẩn</th>
+                  <th class="px-3 py-2.5 font-semibold">Trích yếu nội dung</th>
+                  <th class="px-3 py-2.5 font-semibold">Đơn vị chủ trì</th>
+                  <th class="px-3 py-2.5 font-semibold w-36">Tiến độ Thực tế / SLA</th>
+                  <th class="px-3 py-2.5 font-semibold text-center">Đánh giá</th>
+                </tr>
+              </thead>
+              <tbody id="slaTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: INTERACTIVE 15-SLIDE DECK VIEWER & 6-FOLDER DRIVE EXPLORER -->
+      <div id="panel-sp5" class="product-panel hidden bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="grid md:grid-cols-2 gap-4 bg-indigo-50/70 border border-indigo-100 rounded-2xl p-4 text-sm">
+          <div>
+            <div class="font-bold text-indigo-900 mb-1">Sản phẩm làm được gì?</div>
+            <p class="text-slate-700">Gồm <strong>Bài thuyết trình PowerPoint 15 slide</strong> chuẩn giảng đường (5–7 phút, hiệu ứng Morph, 06 biểu đồ) và <strong>Kho lưu trữ số 06 thư mục</strong> đồng bộ Local + Google Drive bảo mật.</p>
+          </div>
+          <div>
+            <div class="font-bold text-emerald-900 mb-1">Lợi ích thực tế ra sao?</div>
+            <p class="text-slate-700">Phục vụ ngay cho buổi đào tạo hội nhập nhân sự mới nhanh gọn (≤ 15 từ/ý) và giải quyết triệt để tình trạng tài liệu phân tán. Đạt <strong>8,83/10 điểm</strong> hình thức trình bày.</p>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- Interactive 15-Slide Presentation Viewer -->
+          <div class="lg:col-span-7 min-w-0 border border-slate-200 rounded-2xl p-5 space-y-4 bg-slate-50/50">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-slate-900 text-base flex items-center gap-2">
+                <i data-lucide="monitor-play" class="w-5 h-5 text-indigo-600"></i>
+                Trình xem 15 Slide đào tạo (5–7 phút)
+              </h3>
+              <span id="slideCounterBadge" class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold font-mono">01 / 15</span>
+            </div>
+
+            <!-- Stage Filter -->
+            <div id="slideStageBar" class="flex flex-wrap gap-1.5"></div>
+
+            <!-- Slide Frame (16:9 presentation look) -->
+            <div id="slideViewerStage" class="rounded-2xl hero-aurora text-white p-5 sm:p-6 shadow-md border border-slate-700 min-h-[250px] flex flex-col justify-between relative overflow-hidden"></div>
+
+            <!-- Progress + Prev/Next -->
+            <div class="space-y-2.5">
+              <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                <div id="slideProgressBar" class="h-1.5 bg-gradient-to-r from-indigo-600 to-sky-500 rounded-full transition-all duration-300" style="width: 6.6%"></div>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" id="slidePrevBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 transition cursor-pointer disabled:opacity-40">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i> Slide trước
+                </button>
+                <div id="slideDotsBar" class="hidden sm:flex items-center gap-1 flex-wrap justify-center"></div>
+                <button type="button" id="slideNextBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs font-bold text-white transition cursor-pointer disabled:opacity-40">
+                  Slide tiếp <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Google Drive 6-Folder Explorer -->
+          <div class="lg:col-span-5 min-w-0 border border-slate-200 rounded-2xl p-5 space-y-3 bg-white">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-slate-900 text-base flex items-center gap-2">
+                <i data-lucide="folder-tree" class="w-5 h-5 text-emerald-600"></i>
+                Kho 06 thư mục Drive
+              </h3>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold">Sao lưu 2 lớp</span>
+            </div>
+            <p class="text-xs text-slate-500">Bấm vào từng thư mục để xem tệp bên trong và liên kết tải trực tiếp.</p>
+            <div id="driveFolderList" class="space-y-2"></div>
+            <div id="driveFolderDetail" class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 5 (NEW): THƯ VIỆN 6 HÌNH 300 DPI, RỦI RO & TẢI VỀ    -->
+    <!-- ============================================================ -->
+    <section id="minh-chung" class="scroll-mt-24 space-y-12">
+      <!-- 5A. 6-Figure Visual Evidence Gallery -->
+      <div class="space-y-6">
+        <div class="reveal max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-100 border border-rose-200/70 px-3 py-1 rounded-full">
+            <i data-lucide="images" class="w-3.5 h-3.5"></i> Phần 5 · Bộ ảnh gốc 300 DPI &amp; Hồ sơ
+          </span>
+          <h2 class="mt-3 font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Thư viện 06 hình minh chứng trực quan</h2>
+          <p class="mt-2 text-slate-600 leading-relaxed">
+            Trích xuất trực tiếp từ thư mục <code class="text-xs bg-white border border-slate-200 px-1.5 py-0.5 rounded">05_HinhAnh_MinhChung/</code> trong bộ hồ sơ nộp bài. Bấm vào bất kỳ hình nào để phóng to toàn màn hình.
+          </p>
+        </div>
+
+        <div id="evidenceGallery" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal" style="--delay:80ms"></div>
+      </div>
+
+      <!-- 5B. 03 Risks & 03 Recommendations (Chapter 5 & Slide 14) -->
+      <div class="grid lg:grid-cols-2 gap-6 reveal" style="--delay:100ms">
+        <div class="bg-white rounded-3xl p-6 border border-rose-200/80 shadow-sm space-y-4">
+          <h3 class="font-display font-bold text-slate-900 text-lg flex items-center gap-2">
+            <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+              <i data-lucide="shield-alert" class="w-5 h-5"></i>
+            </span>
+            03 rủi ro cần kiểm soát nghiêm ngặt
+          </h3>
+          <div class="space-y-3 text-sm">
+            <div class="p-3.5 rounded-2xl bg-rose-50/60 border border-rose-100">
+              <div class="font-bold text-rose-900">1. Ảo giác pháp lý (AI Hallucination)</div>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">AI có thể suy diễn sai thông số NĐ 30 hoặc thời hạn lưu trữ TT 10. Tuyệt đối không ban hành đầu ra AI khi chưa đối chiếu văn bản quy phạm pháp luật gốc.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-rose-50/60 border border-rose-100">
+              <div class="font-bold text-rose-900">2. Rò rỉ dữ liệu nội bộ &amp; thông tin mật</div>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">Nghiêm cấm dán văn bản mật, họ tên thật, số CCCD, SĐT hay số liệu tài chính chưa công bố lên nền tảng AI công cộng (ChatGPT/Gemini miễn phí).</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-rose-50/60 border border-rose-100">
+              <div class="font-bold text-rose-900">3. Giới hạn cỡ mẫu mô phỏng &amp; phạm vi SOP</div>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">Khảo sát (n = 20) và thử nghiệm (n = 15) còn ở quy mô nhóm thực hành; hiện mới chuẩn hóa sâu quy trình văn thư SOP-HC-01.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-emerald-200/80 shadow-sm space-y-4">
+          <h3 class="font-display font-bold text-slate-900 text-lg flex items-center gap-2">
+            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </span>
+            03 kiến nghị triển khai &amp; mở rộng
+          </h3>
+          <div class="space-y-3 text-sm">
+            <div class="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-100">
+              <div class="font-bold text-emerald-900">1. Chuẩn hóa thư viện Prompt &amp; ẩn danh nội bộ</div>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">Ban hành mẫu Prompt 5 thành tố kèm danh mục văn bản pháp quy đối chiếu để nhân rộng số hóa SOP cho nhiều vị trí hành chính khác.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-100">
+              <div class="font-bold text-emerald-900">2. Tích hợp NotebookLM / Chatbot RAG &amp; E-Office</div>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">Đưa trọn bộ SOP-HC-01 và 12 FAQ lên NotebookLM hoặc Chatbot nội bộ (RAG) có trích dẫn nguồn, kết nối đặc tả sang hệ thống E-Office.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-100">
+              <div class="font-bold text-emerald-900">3. Rà soát định kỳ 06 tháng/lần</div>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">Thiết lập lịch kiểm tra phiên bản trên Google Drive để cập nhật kịp thời khi có văn bản quy phạm pháp luật mới, giữ tài liệu luôn “sống”.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5C. Download Center & 05 Official Sources -->
+      <div class="reveal bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-6" style="--delay:120ms">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-display text-xl font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="folder-down" class="w-5 h-5 text-blue-700"></i>
+              Trung tâm tải trọn bộ hồ sơ &amp; sản phẩm gốc
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Toàn bộ 07 tệp chuẩn hóa không dấu từ hồ sơ nộp bài <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">SS0020_DT20_HuongDanCongViec_2026</code></p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">Quyền truy cập: Viewer (Tải trực tiếp)</span>
+        </div>
+
+        <div id="downloadGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+        <div class="pt-5 border-t border-slate-200 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">05 nguồn pháp quy &amp; tiêu chuẩn chính thống đối chiếu trực tiếp:</div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <a href="https://vanban.chinhphu.vn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-slate-700 hover:text-blue-700 transition font-medium">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Nghị định 30/2020/NĐ-CP (vanban.chinhphu.vn)
+            </a>
+            <a href="https://moha.gov.vn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-slate-700 hover:text-blue-700 transition font-medium">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Thông tư 02/2019/TT-BNV (moha.gov.vn)
+            </a>
+            <a href="https://moha.gov.vn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-slate-700 hover:text-blue-700 transition font-medium">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Thông tư 10/2022/TT-BNV (moha.gov.vn)
+            </a>
+            <a href="https://www.iso.org" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-slate-700 hover:text-blue-700 transition font-medium">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> ISO 9001:2015 Mục 7.5 (iso.org)
+            </a>
+            <a href="https://support.google.com/a/users" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-slate-700 hover:text-blue-700 transition font-medium">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Google Workspace Security (support.google.com)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-300 border-t border-slate-800 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6 text-xs">
+      <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+        <div class="bg-white rounded-xl px-2.5 py-1.5 shrink-0">
+          <img src="./assets/logo_blu.png" alt="Logo Đại học Bạc Liêu" class="h-8 w-auto object-contain" />
+        </div>
+        <div>
+          <div class="font-display font-bold text-white text-sm">Đề tài 20 – Ứng dụng AI hỗ trợ xây dựng tài liệu hướng dẫn công việc</div>
+          <div class="mt-1 text-slate-400">Học phần Năng lực số và Ứng dụng AI (SS0020) · Khoa Kỹ thuật và Công nghệ – Trường Đại học Bạc Liêu · Cà Mau, 12/2026</div>
+        </div>
+      </div>
+      <div class="text-center md:text-right shrink-0 space-y-1">
+        <div>Sinh viên thực hiện: <strong class="text-white">Bùi Lê Trung Tiến</strong> (267480201031 – 20DCNPM/CNTT)</div>
+        <div>Giảng viên hướng dẫn: <strong class="text-white">Huỳnh Huy Tuấn</strong></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for 6 Evidence Figures -->
+  <div id="lightboxModal" role="dialog" aria-modal="true" aria-label="Xem ảnh minh chứng phóng to" class="fixed inset-0 z-[100] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="lightbox-frame relative max-w-6xl w-full bg-slate-900 rounded-2xl border border-white/15 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10">
+        <div class="min-w-0">
+          <div id="lightboxTitle" class="font-display font-bold text-white text-sm sm:text-base truncate">Hình minh chứng</div>
+          <div id="lightboxSub" class="text-xs text-slate-400 truncate">300 DPI</div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="lightboxCounter" class="text-xs font-mono text-sky-300 font-bold px-2 py-1 rounded bg-white/10">1 / 6</span>
+          <button type="button" id="lightboxCloseBtn" aria-label="Đóng ảnh" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/15 transition cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="relative bg-white flex items-center justify-center max-h-[75vh] overflow-auto">
+        <img id="lightboxImg" src="" alt="" class="w-full h-auto max-h-[75vh] object-contain" />
+        <button type="button" id="lightboxPrevBtn" aria-label="Ảnh trước" class="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white flex items-center justify-center transition shadow-lg cursor-pointer">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button type="button" id="lightboxNextBtn" aria-label="Ảnh tiếp theo" class="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white flex items-center justify-center transition shadow-lg cursor-pointer">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Back to Top Button -->
+  <button id="backToTopBtn" type="button" aria-label="Lên đầu trang" class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-slate-900 hover:bg-blue-700 text-white shadow-lg border border-white/15 flex items-center justify-center transition cursor-pointer">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- Toast Notification -->
+  <div id="toastNotice" role="status" class="fixed bottom-6 left-1/2 z-[110] px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-xl border border-white/15 flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastText">Đã sao chép!</span>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
